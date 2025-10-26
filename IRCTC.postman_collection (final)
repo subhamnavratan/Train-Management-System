@@ -1,0 +1,377 @@
+{
+	"info": {
+		"_postman_id": "9421610d-5158-4b36-a781-9a551469bbb3",
+		"name": "IRCTC",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "45320696",
+		"_collection_link": "https://winter-rocket-542849.postman.co/workspace/My-Workspace~9509933b-705e-41fb-88cb-8a3955cb0bbf/collection/45320696-9421610d-5158-4b36-a781-9a551469bbb3?action=share&source=collection_link&creator=45320696"
+	},
+	"item": [
+		{
+			"name": "fetch bookings",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8060/api/users/USR001/bookings",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8060",
+					"path": [
+						"api",
+						"users",
+						"USR001",
+						"bookings"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "signup",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n \r\n  \"userId\": \"USR007\",\r\n  \"name\": \"Sunil kumar\",\r\n  \"password\": \"QWERTY@4592\"\r\n\r\n \r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8060/api/users/signup",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8060",
+					"path": [
+						"api",
+						"users",
+						"signup"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "login",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n \r\n  \"userId\": \"USR003\",\r\n  \"password\": \"QWERTY@4592\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8060/api/users/login",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8060",
+					"path": [
+						"api",
+						"users",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Add train",
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "adminpass",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "admin",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"trainId\": \"TR005\",\r\n  \"trainNo\": \"12349\",\r\n  \"stations\": [\"Koderma\", \"Agra\", \"Gwalior\", \"Bhopal\", \"Nagpur\", \"Mumbai\"],\r\n  \"stationTimes\": {\r\n    \"Koderma\": \"08:00\",\r\n    \"Agra\": \"09:15\",\r\n    \"Gwalior\": \"10:30\",\r\n    \"Bhopal\": \"12:00\",\r\n    \"Nagpur\": \"13:15\",\r\n    \"Mumbai\": \"15:00\"\r\n  },\r\n  \"seats\": [\r\n    [0, 0, 0, 0, 0],\r\n    [0, 0, 0, 0, 0],\r\n    [0, 0, 0, 0, 0],\r\n    [0, 0, 0, 0, 0]\r\n  ]\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8060/api/trains/add",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8060",
+					"path": [
+						"api",
+						"trains",
+						"add"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "delete train",
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "adminpass",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "admin",
+							"type": "string"
+						}
+					]
+				},
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8060/api/trains/delete/TR005",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8060",
+					"path": [
+						"api",
+						"trains",
+						"delete",
+						"TR005"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "update train",
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "adminpass",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "admin",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n \r\n  \"trainNo\": \"12349\",\r\n  \"stations\": [\"Koderma\", \"Agra\", \"Gwalior\", \"Bhopal\", \"Nagpur\", \"Mumbai\",\"Goa\"],\r\n  \"stationTimes\": {\r\n    \"Koderma\": \"08:00\",\r\n    \"Agra\": \"09:15\",\r\n    \"Gwalior\": \"10:30\",\r\n    \"Bhopal\": \"12:00\",\r\n    \"Nagpur\": \"13:45\",\r\n    \"Mumbai\": \"15:00\",\"Goa\":\"23:45\"\r\n  },\r\n  \"seats\": [\r\n    [0, 0, 0, 0, 0],\r\n    [0, 0, 0, 0, 0],\r\n    [0, 0, 0, 0, 0],\r\n    [0, 0, 0, 0, 0]\r\n  ]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8060/api/trains/update/TR004",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8060",
+					"path": [
+						"api",
+						"trains",
+						"update",
+						"TR004"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "search trains",
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "adminpass",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "admin",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8060/api/trains/search?source=Koderma&destination=Goa",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8060",
+					"path": [
+						"api",
+						"trains",
+						"search"
+					],
+					"query": [
+						{
+							"key": "source",
+							"value": "Koderma"
+						},
+						{
+							"key": "destination",
+							"value": "Goa"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "fetch seats",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8060/api/trains/TR003/seats",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8060",
+					"path": [
+						"api",
+						"trains",
+						"TR003",
+						"seats"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "delete booking",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8060/api/users/USR005/bookings",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8060",
+					"path": [
+						"api",
+						"users",
+						"USR005",
+						"bookings"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Book train seat",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"trainId\": \"TR004\",\r\n  \"userId\": \"USR001\",\r\n  \"row\": 2,\r\n  \"seat\": 2,\r\n  \r\n  \"source\": \"Agra\",            \r\n  \"destination\": \"Mumbai\",\r\n  \"dateOfTravel\": \"2025-11-20\" \r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8060/api/users/trains/book-seat",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8060",
+					"path": [
+						"api",
+						"users",
+						"trains",
+						"book-seat"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "delete seat booking/cancel",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8060/api/users/USR001/bookings/9b432864-5d06-4ac0-a83e-fd8d11ab4d76",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8060",
+					"path": [
+						"api",
+						"users",
+						"USR001",
+						"bookings",
+						"9b432864-5d06-4ac0-a83e-fd8d11ab4d76"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
