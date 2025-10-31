@@ -8,6 +8,6 @@ public class Main {
 
     public static void main(String[] args) {
         SpringApplication.run(Main.class, args);
-        System.err.println("IRCTC Application started successfully!");
+        System.err.println("IRCTC Application started successfully!");g
     }
 }
